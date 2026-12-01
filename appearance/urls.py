@@ -1,10 +1,14 @@
 from django.urls import path
 
-from . import views
+from . import views, analytics_views
 
 app_name = "appearance"
 
 urlpatterns = [
+    path("analytics/", analytics_views.dashboard, name="analytics"),
+    path("api/analytics/summary/", analytics_views.analytics_summary, name="analytics_summary"),
+    path("api/analytics/filters/", analytics_views.analytics_filters, name="analytics_filters"),
+    path("analytics/export/", analytics_views.analytics_export, name="analytics_export"),
     path("", views.process_selection, name="process_selection"),
     path("settings/schedule/", views.schedule_settings, name="schedule_settings"),
     path("workspace/<str:process>/", views.workspace, name="workspace"),

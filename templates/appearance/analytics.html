@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Analytics | ARRISE Appearance{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/analytics.css' %}?v=1"><script defer src="{% static 'js/analytics.js' %}?v=1"></script>{% endblock %}
+{% block body %}
+<div class="analytics-shell" id="analytics" data-summary="{% url 'appearance:analytics_summary' %}" data-filters="{% url 'appearance:analytics_filters' %}" data-export="{% url 'appearance:analytics_export' %}">
+<header class="app-header"><div class="brand-lockup brand-lockup-light"><span class="brand-symbol" aria-hidden="true">A</span><div><strong>ARRISE</strong><span>Appearance Operations</span></div></div><div class="topbar-actions"><span class="user-chip">{{ request.user.username }}</span><a class="btn btn-ghost" href="{% url 'appearance:process_selection' %}">Back to operations</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-ghost">Sign out</button></form></div></header>
+<main class="an-main">
+<section class="an-hero"><div><p class="an-eyebrow">OPERATIONS INTELLIGENCE / EXECUTIVE OVERVIEW</p><h1>Appearance Analytics</h1><p>Monitor workload, readiness and punctuality across operational shifts.</p></div><a id="an-export" class="an-primary" href="{% url 'appearance:analytics_export' %}">↓ Export Excel</a></section>
+<section class="an-card an-filter"><div class="an-heading"><h2>Reporting period</h2><button id="an-reset" type="button">Reset filters</button></div><div id="an-presets" class="an-presets"><button data-days="1">Today</button><button data-days="yesterday">Yesterday</button><button data-days="7">Last 7 days</button><button data-days="30">Last 30 days</button><button data-days="month">This month</button></div>
+<form id="an-form" class="an-filter-grid">
+<label>Start date<input type="date" name="start" required></label><label>End date<input type="date" name="end" required></label>
+<label>Process<select name="process"><option value="all">All processes</option><option value="preparation">Preparation</option><option value="check">Appearance Check</option></select></label>
+<label>Shift<select name="shift"><option value="">All shifts</option><option value="MORNING">Morning</option><option value="AFTERNOON">Afternoon</option><option value="NIGHT">Night</option></select></label>
+<label>Role<select name="role"><option value="">All roles</option></select></label>
+<label>Appearance status<select name="status"><option value="">All statuses</option><option value="READY">Ready</option><option value="NOT_READY">Not Ready</option><option value="DECLINED">Declined</option></select></label>
+<label>Punctuality<select name="punctuality"><option value="">All</option><option value="on_time">On time</option><option value="late">Late</option><option value="unknown">Not recorded</option></select></label>
+<label>Granularity<select name="granularity"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+</form><p class="an-note">Status and punctuality filters apply only to Appearance Check. Dates use Colombia calendar days; overnight matching uses operational shift dates.</p></section>
+<p id="an-status" role="status" aria-live="polite">Loading analytics…</p>
+<div id="an-results" aria-busy="true">
+<div class="an-heading"><h2>Executive performance</h2><span class="an-note">Compared with preceding equivalent period</span></div><div id="an-kpis" class="an-kpis"></div>
+<div class="an-grid" id="an-charts"></div>
+</div><footer class="an-note">America/Bogota · Aggregated operational records · Read only · Not an attendance roster</footer>
+</main></div>
+{% endblock %}

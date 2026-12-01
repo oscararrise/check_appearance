@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{% static 'css/branding.css' %}?v=20260924-3">
     <link rel="stylesheet" href="{% static 'css/compact_workspace.css' %}?v=20261019-1">
     <script src="{% static 'js/ui_clock.js' %}?v=20260924-3" defer></script>
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
     {% block body %}{% endblock %}

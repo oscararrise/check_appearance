@@ -19,6 +19,7 @@
                 <span class="clock-zone">COL</span>
             </div>
             <span class="user-chip"><span class="user-dot" aria-hidden="true"></span>{{ request.user.username }}</span>
+            <a class="btn btn-ghost" href="{% url 'appearance:analytics' %}"><span aria-hidden="true">▥</span> Analytics</a>
             {% if request.user.is_staff %}
             <a class="btn btn-ghost" href="{% url 'appearance:schedule_settings' %}">Schedule settings</a>
             <a class="btn btn-ghost" href="/admin/">Admin</a>
